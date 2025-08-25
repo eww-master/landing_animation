@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deploy with an Animation</title>
+  <meta name="description" content="A one-section landing page with a pure CSS hero animation." />
+  <style>
+    :root {
+      --bg-1: #667eea;
+      --bg-2: #764ba2;
+      --glass: rgba(255,255,255,.08);
+      --text: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, Noto Sans, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,255,255,.08), transparent 60%),
+                  radial-gradient(1000px 800px at 90% 80%, rgba(255,255,255,.10), transparent 60%),
+                  linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Floating orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.45), rgba(255,255,255,.1) 40%, rgba(255,255,255,.05) 60%, transparent 70%);
+      filter: blur(0.5px);
+      opacity: .75;
+      animation: float var(--dur, 12s) ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    .orb.o1 { width: 18vmin; height: 18vmin; top: 12%; left: 18%; --dur: 11s; }
+    .orb.o2 { width: 26vmin; height: 26vmin; top: 65%; left: 70%; --dur: 13s; }
+    .orb.o3 { width: 34vmin; height: 34vmin; top: 28%; left: 56%; --dur: 15s; }
+    @keyframes float { from { transform: translateY(0) } to { transform: translateY(-40px) } }
+
+    /* Glass hero card */
+    .hero {
+      position: relative;
+      width: min(960px, 92vw);
+      padding: clamp(20px, 5vw, 48px);
+      border-radius: 24px;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+      box-shadow: 0 20px 60px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.2);
+      text-align: center;
+      animation: cardIn .9s cubic-bezier(.21,.96,.35,1.2) both;
+    }
+    @keyframes cardIn {
+      from { transform: translateY(24px) scale(.98); opacity: 0 }
+      to   { transform: translateY(0) scale(1); opacity: 1 }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: clamp(.8rem, 1.2vw, 1rem);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      padding: .35rem .75rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      transform: translateY(-4px);
+      opacity: 0;
+      animation: fadeUp .8s .15s both;
+    }
+
+    h1 {
+      margin: 14px 0 10px;
+      font-size: clamp(1.8rem, 5vw, 3.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      opacity: 0;
+      animation: fadeUp .8s .25s both;
+    }
+
+    p.sub {
+      margin: 8px auto 22px;
+      max-width: 60ch;
+      font-size: clamp(1rem, 1.6vw, 1.25rem);
+      opacity: 0;
+      animation: fadeUp .8s .35s both;
+    }
+
+    .cta {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.25);
+      background: linear-gradient(180deg, rgba(255,255,255,.25), rgba(255,255,255,.12));
+      color: #0b0b0b;
+      text-decoration: none;
+      font-weight: 600;
+      background-clip: padding-box;
+      box-shadow: inset 0 1px rgba(255,255,255,.5), 0 8px 22px rgba(0,0,0,.25);
+      transform: translateY(2px);
+      transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      animation: fadeUp .8s .45s both;
+    }
+    .cta:hover { transform: translateY(0); box-shadow: inset 0 1px rgba(255,255,255,.7), 0 14px 34px rgba(0,0,0,.35); filter: brightness(1.05); }
+
+    @keyframes fadeUp {
+      from { transform: translateY(12px); opacity: 0 }
+      to   { transform: translateY(0); opacity: 1 }
+    }
+
+    footer {
+      position: fixed;
+      bottom: 10px; left: 0; right: 0;
+      margin-inline: auto;
+      width: fit-content;
+      font-size: 12px;
+      opacity: .75;
+    }
+    a.link { color: #fff; }
+  </style>
+</head>
+<body>
+  <div aria-hidden="true" class="orb o1"></div>
+  <div aria-hidden="true" class="orb o2"></div>
+  <div aria-hidden="true" class="orb o3"></div>
+
+  <main class="hero" role="main">
+    <span class="eyebrow">Pure HTML + CSS</span>
+    <h1>Eye‑catching Hero Animation</h1>
+    <p class="sub">A minimal one‑section landing page you can deploy in minutes. No JavaScript required—smooth CSS only.</p>
+    <a class="cta" href="#" role="button">Get Started</a>
+  </main>
+
+  <footer>© <span id="y"></span> Your Brand — Built with ❤️</footer>
+  <script>
+    // tiny enhancement: current year (not required for animation)
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
